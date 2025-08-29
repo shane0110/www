@@ -1,0 +1,707 @@
+<!--
+    頁面架構會分為 選單 與 內容兩部分
+    內容會再依照頁面去選擇不同的功能頁面
+-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CsX Front Template</title>
+    <script src="modules/app.module.def.js"></script>
+    <script type="text/javascript" src="locales/app.locale.js"></script>
+    <script type="text/javascript" src="modules/app.module.license.js"></script>
+    <!-- 使用sidebar 的樣式-->
+    <!-- <link rel="stylesheet" href="components/app.component.frame.sidebar-nav.css"> -->
+  </head>
+
+  <body>
+    <div id="app" style="visibility: hidden; flex-direction: column">
+      <div id="navbar-container"></div>
+
+      <!-- 擺放sideber 的位置 -->
+      <div style="display: flex; height: calc(100vh - 72px)">
+        <div id="sidebar-nav-container"></div>
+
+        <div style="display: flex; flex-direction: column; flex: 1">
+          <div id="nav-container"></div>
+
+          <!-- 實際內容 -->
+          <div class="content" style="flex: 1; overflow-y: auto">
+            <!-- 第一頁 訂單列表 -->
+            <div data-role="page" id="page01">
+              <div style="display: flex; justify-content: space-between">
+                <div>
+                  <div
+                    class="page-caption"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      margin-bottom: 1rem;
+                    "
+                  >
+                    <div class="page-icon-container">
+                      <img
+                        src="assets/images/IdentificationBadge.svg"
+                        alt=""
+                        class="page-icon"
+                      />
+                    </div>
+                    <h1>{{license.title_list_license}}</h1>
+                  </div>
+                  <tr>
+                    <td colspan="1">
+                      <button
+                        id="license_list-button-gotopage_insert"
+                        class=""
+                        style="
+                          background-color: #214f7c;
+                          width: 218px;
+                          height: 48px;
+                          border-radius: 10px;
+                          border: none;
+                          color: white;
+                          cursor: pointer;
+                          align-items: center;
+                          display: flex;
+                          justify-content: center;
+                          gap: 8px;
+                          font-size: 14px;
+                        "
+                      >
+                        <img src="assets/images/Group 607.svg" alt="" />
+                        {{common.insert}}
+                      </button>
+                    </td>
+                  </tr>
+                </div>
+                <div style="display: flex">
+                  <img
+                    src="assets/images/Group (2).svg"
+                    alt=""
+                    style="width: 122px; height: 112px"
+                  />
+                  <section
+                    style="
+                      background-color: #e6f1fd;
+                      width: 456px;
+                      height: 112px;
+                      border-radius: 16px;
+                      color: #404040;
+                      padding: 24px;
+                      display: flex;
+                      gap: 2rem;
+                    "
+                  >
+                    <div>
+                      <p
+                        style="
+                          font-size: 14px;
+                          line-height: 20px;
+                          font-weight: regular;
+                          margin-bottom: 0.5rem;
+                        "
+                      >
+                        已授權數量
+                      </p>
+                      <div
+                        style="display: flex; align-items: center; gap: 1rem"
+                      >
+                        <p style="font-weight: 600; font-size: 24px">7,300</p>
+                        <span>16.8%</span>
+                        <img src="assets/images/up.svg" alt="" />
+                      </div>
+                    </div>
+                    <div>
+                      <p
+                        style="
+                          font-size: 14px;
+                          line-height: 20px;
+                          font-weight: regular;
+                          margin-bottom: 0.5rem;
+                        "
+                      >
+                        本季新增
+                      </p>
+                      <div style="display: flex; align-items: center">
+                        <div
+                          style="display: flex; align-items: center; gap: 1rem"
+                        >
+                          <p
+                            style="
+                              font-weight: 600;
+                              font-size: 24px;
+                              margin-right: 1rem;
+                            "
+                          >
+                            450
+                          </p>
+                          <span>50%</span>
+                          <img src="assets/images/up.svg" alt="" />
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div>
+                <div
+                  style="
+                    margin-top: 20px;
+                    background: #e5e8ea;
+                    height: 70px;
+                    border-top-left-radius: 8px;
+                    border-top-right-radius: 8px;
+                    padding: 0 16px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <!-- 左邊 -->
+                  <div style="display: flex; align-items: center">
+                    <input type="checkbox" id="license-select-all" style="display: none" />
+                    <label
+                      for="license-select-all"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        font-size: 14px;
+                        color: #374151;
+                        cursor: pointer;
+                        margin-right: 8px;
+                      "
+                    >
+                      <span
+                        style="
+                          display: block;
+                          width: 16px;
+                          height: 16px;
+                          border: 1px solid #9ca3af;
+                          background: #fff;
+                          margin-right: 8px;
+                        "
+                      ></span>
+                      全選
+                    </label>
+                    <button
+                      style="
+                        border: 1px solid #92bfff;
+                        border-radius: 9999px;
+                        width: 56px;
+                        height: 30px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        margin-left: 3rem;
+                      "
+                    >
+                      <img src="assets/images/edit.svg" alt="編輯" />
+                    </button>
+                    <button
+                      style="
+                        border: 1px solid #92bfff;
+                        border-radius: 9999px;
+                        width: 56px;
+                        height: 30px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        margin-left: 12px;
+                      "
+                    >
+                      <img src="assets/images/download.svg" alt="下載" />
+                    </button>
+                    <button
+                      style="
+                        border: 1px solid #de6565;
+                        border-radius: 9999px;
+                        width: 56px;
+                        height: 30px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        margin-left: 12px;
+                      "
+                    >
+                      <img src="assets/images/trash.svg" alt="刪除" />
+                    </button>
+                  </div>
+
+                  <!-- 右邊 -->
+                  <div style="display: flex; gap: 1px">
+                    <div
+                      style="
+                        width: 150px;
+                        height: 38px;
+                        background: #fff;
+                        border-top-left-radius: 10px;
+                        border-bottom-left-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 0 4px 0 12px;
+                        cursor: pointer;
+                        font-size: 14px;
+                      "
+                    >
+                      <span style="color: rgba(0, 0, 0, 0.2);">From</span>
+                      <img src="assets/images/date.svg" alt="日期" />
+                    </div>
+                    <div
+                      style="
+                        width: 150px;
+                        height: 38px;
+                        background: #fff;
+                        border-top-right-radius: 10px;
+                        border-bottom-right-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 0 4px 0 12px;
+                        cursor: pointer;
+                        font-size: 14px;
+                      "
+                    >
+                      <span style="color: rgba(0, 0, 0, 0.2);">To</span>
+                      <img src="assets/images/date.svg" alt="日期" />
+                    </div>
+                    <div
+                      style="
+                        width: 150px;
+                        height: 38px;
+                        background: #fff;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 0 4px 0 12px;
+                        margin-left: 12px;
+                        cursor: pointer;
+                        font-size: 14px;
+                      "
+                    >
+                      <span style="color: rgba(0, 0, 0, 0.2);">全部訂單</span>
+                      <img src="assets/images/list_section.svg" alt="選單" />
+                    </div>
+                  </div>
+                </div>
+
+                <table class="frame-table">
+                  <tr>
+                    <td colspan="1">
+                      <label
+                        class="label-style-default"
+                        for="license_list-begin_time"
+                        >{{common.search_begin_time}}</label
+                      >
+                      <input
+                        id="license_list-begin_time"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="1">
+                      <label
+                        class="label-style-default"
+                        for="license_list-end_time"
+                        >{{common.search_end_time}}</label
+                      >
+                      <input
+                        id="license_list-end_time"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <!-- <tr>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                  </tr> -->
+
+                  <!-- 顯示資料的地方 -->
+                  <tr>
+                    <td colspan="12">
+                      <div class="viewpoint-container">
+                        <table
+                          id="license_list-list_information"
+                          class="responstable"
+                        >
+                          <thead>
+                            <tr>
+                              <th style="width: 5%; background: #2e4660"></th>
+                              <th>{{common.create_time}}</th>
+                              <th>{{license.license_begin_time}}</th>
+                              <th>{{license.license_days}}</th>
+                              <th>{{license.license_end_time}}</th>
+                              <th>{{license.expiration_status}}</th>
+                              <th>{{license.license_count}}</th>
+                              <th>{{license.license_count}}</th>
+                              <th>{{license.license_note}}</th>
+                              <th>{{license.dashboard}}</th>
+                            </tr>
+                          </thead>
+                        </table>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- 顯示分頁的地方 -->
+                  <tr>
+                    <td colspan="12">
+                      <div
+                        id="license_list-list_pagination"
+                        class="centered-content"
+                      ></div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- 第二頁 訂單新增 -->
+            <div data-role="page" id="page02">
+              <div class="page-caption">
+                <h1>{{license.title_insert_order}}</h1>
+              </div>
+
+              <div>
+                <table class="frame-table">
+                  <tr>
+                    <td colspan="6"></td>
+                    <td colspan="4"></td>
+                    <td colspan="1">
+                      <button
+                        id="license_insert-button-cancel"
+                        class="image_button_default"
+                      >
+                        <i class="iconfont">&#xe788;&nbsp;</i>
+                        {{common.cancel}}
+                      </button>
+                    </td>
+                    <td colspan="1">
+                      <button
+                        id="license_insert-button-ok"
+                        class="image_button_default"
+                      >
+                        <i class="iconfont">&#xe786;&nbsp;</i>
+                        {{common.ok}}
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-owner_cid"
+                        >{{common.owner_cid}}</label
+                      >
+                      <input
+                        id="license_insert-owner_cid"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-license_begin_time"
+                        >{{license.license_begin_time}}</label
+                      >
+                      <input
+                        id="license_insert-license_begin_time"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-product_type"
+                        >{{common.product_type}}</label
+                      >
+                      <div class="styled-select blue rounded">
+                        <select
+                          id="license_insert-product_type"
+                          data-role="none"
+                        >
+                          <option value="avacast">
+                            {{common.product_cast}}
+                          </option>
+                          <option value="avaclassroom">
+                            {{common.product_class}}
+                          </option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr></tr>
+
+                  <tr>
+                    <td colspan="3">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-license_days"
+                        >{{license.license_days}}</label
+                      >
+                      <input
+                        id="license_insert-license_days"
+                        type="number"
+                        value="{{test.test_srting_02}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="3">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-license_count"
+                        >{{license.license_count}}</label
+                      >
+                      <input
+                        id="license_insert-license_count"
+                        type="number"
+                        value="{{test.test_srting_03}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="3">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-sale_amount"
+                        >{{license.sale_amount}}</label
+                      >
+                      <input
+                        id="license_insert-sale_amount"
+                        type="number"
+                        value="{{test.test_srting_03}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="3">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-country"
+                        >{{license.country}}</label
+                      >
+                      <input
+                        id="license_insert-country"
+                        type="text"
+                        value="{{test.test_srting_03}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_name"
+                        >{{common_order_info.customer_name}}</label
+                      >
+                      <input
+                        id="license_insert-customer_name"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_gender"
+                        >{{common_order_info.customer_gender}}</label
+                      >
+                      <input
+                        id="license_insert-customer_gender"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_birthday"
+                        >{{common_order_info.customer_birthday}}</label
+                      >
+                      <input
+                        id="license_insert-customer_birthday"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_phone"
+                        >{{common_order_info.customer_phone}}</label
+                      >
+                      <input
+                        id="license_insert-customer_phone"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_postalcode"
+                        >{{common_order_info.customer_postalcode}}</label
+                      >
+                      <input
+                        id="license_insert-customer_postalcode"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_address"
+                        >{{common_order_info.customer_address}}</label
+                      >
+                      <input
+                        id="license_insert-customer_address"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-customer_email"
+                        >{{common_order_info.customer_email}}</label
+                      >
+                      <input
+                        id="license_insert-customer_email"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="12">
+                      <label
+                        class="label-style-default"
+                        for="license_insert-note00"
+                        >{{common.note00}}</label
+                      >
+                      <input
+                        id="license_insert-note00"
+                        type="text"
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="12">
+                      <div id="dropzone" class="dropzone">
+                        <strong>拖曳檔案到這裡</strong>
+                        <br />
+                        或
+                        <u>點擊選擇檔案</u>
+                        <div class="hint">支援多檔上傳</div>
+                        <div
+                          id="fileList"
+                          class="dz-list"
+                          style="margin-top: 8px"
+                        ></div>
+                        <input id="fileInput" type="file" multiple hidden />
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="12" style="text-align: center">
+                      <button id="btnClear" class="secondary">清除</button>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- 第三頁 訂單修改（原樣保留） -->
+            <div data-role="page" id="page03">
+              <div class="page-caption">
+                <h1>{{license.title_update_order}}</h1>
+              </div>
+              <div>
+                <table class="frame-table">
+                  <!--（省略：保持你原本的欄位與按鈕）-->
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- /content -->
+        </div>
+      </div>
+
+      <!-- 使用 nav / navbar / sidebar -->
+      <script
+        type="text/javascript"
+        src="components/app.component.frame.nav.js"
+      ></script>
+      <script
+        type="text/javascript"
+        src="components/app.component.frame.navbar.js"
+      ></script>
+      <script
+        type="text/javascript"
+        src="components/app.component.frame.sidebar-nav.js"
+      ></script>
+      <!-- 請把 view 的相關 js放最前面 以免render後導致監聽事件失效 -->
+    </div>
+    <!-- /#app -->
+
+    <script type="text/javascript" src="views/app.view.license.js"></script>
+  </body>
+</html>

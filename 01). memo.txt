@@ -1,0 +1,19 @@
+Member
+const _k_search_condition_type_by_parent_cid = "1";
+const _k_search_condition_type_by_group_cid  = "5";
+                                          
+Device
+const _k_search_condition_type_by_owner_cid = "2";
+const _k_search_condition_type_by_agent_cid = "6";
+const _k_search_condition_type_by_product_type = "7";
+const _k_search_condition_type_like_owner_cid = "12";
+const _k_search_condition_type_like_agent_cid = "16";
+const _k_search_condition_type_like_product_type = "17";
+
+Group
+const cs_string_t _k_search_condition_type_by_owner_cid = "2";
+const cs_string_t _k_search_condition_type_by_country = "3";
+
+
+license_type
+device_type

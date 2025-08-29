@@ -1,0 +1,975 @@
+<!--
+    頁面架構會分為 選單 與 內容兩部分
+    內容會再依照頁面去選擇不同的功能頁面
+-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CsX Front Template</title>
+    <script src="modules/app.module.def.js"></script>
+    <script type="text/javascript" src="locales/app.locale.js"></script>
+    <script type="text/javascript" src="modules/app.module.member.js"></script>
+
+    <!-- 使用sidebar 的樣式-->
+    <!-- <link rel="stylesheet" href="components/app.component.frame.sidebar-nav.css"> -->
+
+    <style>
+      /* 模態框樣式 */
+      .modal {
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        display: flex;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: #fefefe;
+        margin: 0;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .modal-header {
+        background-color: #ffffff;
+        border-radius: 10px 10px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h2 {
+        margin: 0;
+        color: #333;
+        font-size: 1.5rem;
+      }
+
+      .close {
+        color: #aaa;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #000;
+      }
+
+      .modal-body {
+        padding: 1rem 1rem;
+      }
+
+      .modal-footer {
+        padding-right: 1rem;
+        padding-bottom: 1rem;
+        border-radius: 0 0 10px 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      /* 表單樣式 */
+      .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        flex: 1;
+      }
+
+      .form-group label {
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .form-group input {
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      .form-group input:focus {
+        border-color: #ffffff;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(33, 79, 124, 0.1);
+      }
+
+      .modal-cancel-btn {
+        background-color: #ffffff;
+        border: 1px solid #e5e8ea;
+        padding: 4px 61px;
+        border-radius: 10px;
+        cursor: pointer;
+        height: 48px;
+      }
+
+      .modal-ok-btn {
+        background-color: #214f7c !important;
+        border-radius: 10px;
+        border: none;
+        color: #ffffff;
+        height: 48px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 擺放 navbar 的容器 -->
+    <div id="app" style="visibility: hidden; flex-direction: column">
+      <div id="navbar-container"></div>
+      <!-- 擺放sideber 的位置 -->
+      <div style="display: flex; height: calc(100vh - 72px)">
+        <div id="sidebar-nav-container"></div>
+        <div style="display: flex; flex-direction: column; flex: 1">
+          <div id="nav-container"></div>
+          <!-- /////////////////////////////////////////////////////////////////////-->
+          <!-- 實際內容-->
+          <div
+            class="content"
+            style="flex: 1; overflow-y: auto; padding: 2rem 2.5rem"
+          >
+            <!-- _________________________________________________________________-->
+            <!-- 第一頁 會員列表-->
+            <div data-role="page" id="page01">
+              <div class="page-caption">
+                <div style="display: flex">
+                  <div class="page-icon-container">
+                    <img
+                      src="assets/images/IdentificationBadge.svg"
+                      alt=""
+                      class="page-icon"
+                    />
+                  </div>
+                  <h1>{{member.title_list_member}}</h1>
+                </div>
+              </div>
+              <!-- 會員列表 -->
+              <div>
+                <table class="frame-table" style="margin-top: 1rem">
+                  <tr>
+                    <td colspan="1">
+                      <button
+                        id="member_list-button-open_modal"
+                        class=""
+                        style="
+                          background-color: #214f7c;
+                          cursor: pointer;
+                          width: 218px;
+                          height: 48px;
+                          border-radius: 10px;
+                          color: #ffffff;
+                          border: none;
+                        "
+                        onclick="document.getElementById('member-add-modal').style.display='flex'"
+                      >
+                        <div
+                          style="
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            gap: 0.5rem;
+                            font-size: 14px;
+                          "
+                        >
+                          <img src="assets/images/Group 607.svg" alt="" />
+                          {{common.insert}}
+                        </div>
+                      </button>
+                    </td>
+                    <td colspan="1">
+                      <div id="member_list-role" style="display: none"></div>
+                    </td>
+                    <td colspan="1">
+                      <div id="member_list-name" style="display: none"></div>
+                    </td>
+                    <!-- 間隔用的 td -->
+                    <td colspan="1" style="display: none">
+                      <div class="styled-select blue rounded">
+                        <select
+                          id="member_list-input_search_field"
+                          data-role="none"
+                        >
+                          <option value="1">{{member.search_by_parent}}</option>
+                          <option value="5">{{member.search_by_grouup}}</option>
+                        </select>
+                      </div>
+                    </td>
+
+                    <td colspan="1" style="display: none">
+                      <input
+                        id="member_list-input_search_value"
+                        type="search"
+                        placeholder="{{common.search_condition}}..."
+                      />
+                    </td>
+                    <td colspan="1" style="display: none">
+                      <button
+                        id="member_list-button-search"
+                        class="image_button_default"
+                      >
+                        <i class="iconfont">&#xe778;&nbsp;</i>
+                        {{common.search}}
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                  </tr>
+                  <!-- 顯示資料的地方 -->
+                  <label for=""></label>
+                  <tr>
+                    <td colspan="12">
+                      <div class="viewpoint-container" style="margin-top: 1rem">
+                        <div
+                          style="
+                            color: rgb(0, 66, 66);
+                            background-color: #e5e8ea;
+                            border: 1px solid #d9dde3;
+                            height: 70px;
+                            border-radius: 10px 10px 0 0;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 0 2rem;
+                          "
+                        >
+                          <div style="display: flex">
+                            <div
+                              style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                margin-right: 4rem;
+                              "
+                            >
+                              <input
+                                type="checkbox"
+                                style="margin-right: 5px; cursor: pointer"
+                              />
+                              <label
+                                for=""
+                                style="
+                                  color: #404040;
+                                  font-size: 14px;
+                                  font-weight: 400;
+                                "
+                                >全選</label
+                              >
+                            </div>
+                            <div style="display: flex; gap: 10px">
+                              <button class="edit-button" id="edit">
+                                <img
+                                  src="assets/images/edit.svg"
+                                  class="edit_change"
+                                  alt=""
+                                />
+                              </button>
+
+                              <button class="edit-button-trash" id="edit">
+                                <img
+                                  src="assets/images/trash.svg"
+                                  class="edit_change"
+                                  alt=""
+                                />
+                              </button>
+                            </div>
+                          </div>
+                          <div class="search-box">
+                            <svg
+                              class="search-box-icon"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                d="M13.293 14.707a8 8 0 111.414-1.414l4.586 4.586a1 1 0 01-1.414 1.414l-4.586-4.586zM8 14a6 6 0 100-12 6 6 0 000 12z"
+                                clip-rule="evenodd"
+                              />
+                            </svg>
+                            <input
+                              type="search"
+                              placeholder="Search"
+                              class="search-box-input"
+                            />
+                          </div>
+                        </div>
+                        <table
+                          id="member_list-list_information"
+                          class="responstable"
+                        >
+                          <thead>
+                            <tr>
+                              <th style="width: 5%"></th>
+                              <th>
+                                {{member.member_cid}}
+                                <img
+                                  src="assets/images/sort_up.svg"
+                                  alt=""
+                                  style="width: 1rem; height: 1rem"
+                                />
+                              </th>
+                              <!--<th>{{member.member_name}}</th>-->
+                              <!--<th>{{member.group_cid}}</th>-->
+                              <!--<th>{{member.record_state}}</th>-->
+                              <!--<th>{{common.create_time}}</th>-->
+                              <!--<th>{{member.group_cnt}}</th>-->
+                              <!--<th>{{member.phone_cell}}</th>-->
+                              <!--<th>{{member.phone_home}}</th>-->
+                              <!--<th>{{member.phone_work}}</th>-->
+                              <th>
+                                {{member.email}}
+                                <img
+                                  src="assets/images/sort_up.svg"
+                                  alt=""
+                                  style="width: 1rem; height: 1rem"
+                                />
+                              </th>
+                              <!-- 超想吐槽這個欄位 -->
+                              <!-- 哈哈哈哈哈 秀秀 -->
+                              <th>
+                                {{common.password}}
+                                <img
+                                  src="assets/images/sort_up.svg"
+                                  alt=""
+                                  style="width: 1rem; height: 1rem"
+                                />
+                              </th>
+                              <!--<th>{{member.address}}</th>-->
+                              <!--<th>{{member.city}}</th>-->
+                              <!--<th>{{member.country}}</th>-->
+                              <!--<th>{{member.gender}}</th>-->
+                              <!--<th>{{member.birthday}}</th>-->
+                              <!--<th>{{member.avatar_url}}</th>-->
+                              <!-- <th>{{member.send_email}}</th> -->
+                            </tr>
+                          </thead>
+                        </table>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- 顯示分頁的地方 -->
+                  <tr>
+                    <td colspan="12">
+                      <div
+                        id="member_list-list_pagination"
+                        class="centered-content"
+                      ></div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- 會員新增彈出表單 -->
+            <!-- 註解 都是目前用不到的  -->
+            <div id="member-add-modal" class="modal" style="display: none">
+              <div class="modal-content">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 1rem 2rem 0rem 2rem;
+                  "
+                >
+                  <div style="display: flex; gap: 1rem">
+                    <img src="assets/images/add new_button.svg" alt="" />
+                    <div class="modal-header">
+                      <h2>{{member.title_insert_member}}</h2>
+                    </div>
+                  </div>
+                  <span class="close" id="member-add-modal-close">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                  <form id="member-add-form">
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="member_insert-member_cid"
+                          >{{member.member_cid}}</label
+                        >
+                        <input
+                          id="member_insert-member_cid"
+                          type="text"
+                          name="member_insert-member_cid"
+                          placeholder="{{member.member_cid}}..."
+                          maxlength="128"
+                          required
+                        />
+                      </div>
+
+                      <div class="form-group">
+                        <label for="member_insert-email"
+                          >{{member.email}}</label
+                        >
+                        <input
+                          id="member_insert-email"
+                          type="email"
+                          name="member_insert-email"
+                          placeholder="{{member.email}}..."
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <!-- <div class="form-row">
+                      <div class="form-group">
+                        <label for="member_insert-member_name">{{member.member_name}}</label>
+                        <input
+                          id="member_insert-member_name"
+                          type="text"
+                          name="member_insert-member_name"
+                          placeholder="{{member.member_name}}..."
+                          required
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="member_insert-gender">{{member.gender}}</label>
+                        <input
+                          id="member_insert-gender"
+                          type="text"
+                          name="member_insert-gender"
+                          placeholder="{{member.gender}}..."
+                          required
+                        />
+                      </div>
+                    </div> -->
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="member_insert-password"
+                          >{{member.password}}</label
+                        >
+                        <input
+                          id="member_insert-password"
+                          type="password"
+                          name="member_insert-password"
+                          placeholder="{{member.password}}..."
+                          maxlength="128"
+                          required
+                        />
+                      </div>
+
+                      <div class="form-group">
+                        <label for="member_insert-password"
+                          >{{member.password_comfirm}}</label
+                        >
+                        <input
+                          id="member_insert-password"
+                          type="password"
+                          name="member_insert-password"
+                          placeholder="{{member.password}}..."
+                          maxlength="128"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <!--                     
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="member_insert-phone_cell">{{member.phone_cell}}</label>
+                        <input
+                          id="member_insert-phone_cell"
+                          type="tel"
+                          name="member_insert-phone_cell"
+                          placeholder="{{member.phone_cell}}..."
+                          required
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="member_insert-phone_home">{{member.phone_home}}</label>
+                        <input
+                          id="member_insert-phone_home"
+                          type="tel"
+                          name="member_insert-phone_home"
+                          placeholder="{{member.phone_home}}..."
+                          required
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="member_insert-phone_work">{{member.phone_work}}</label>
+                        <input
+                          id="member_insert-phone_work"
+                          type="tel"
+                          name="member_insert-phone_work"
+                          placeholder="{{member.phone_work}}..."
+                          required
+                        />
+                      </div>
+                    </div> -->
+
+                    <!-- <div class="form-row">
+                      <div class="form-group">
+                        <label for="member_insert-group_cid">{{member.group_cid}}</label>
+                        <input
+                          id="member_insert-group_cid"
+                          type="text"
+                          name="member_insert-group_cid"
+                          placeholder="{{member.group_cid}}..."
+                          required
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="member_insert-country">{{member.country}}</label>
+                        <input
+                          id="member_insert-country"
+                          type="text"
+                          name="member_insert-country"
+                          placeholder="{{member.country}}..."
+                          required
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="member_insert-city">{{member.city}}</label>
+                        <input
+                          id="member_insert-city"
+                          type="text"
+                          name="member_insert-city"
+                          placeholder="{{member.city}}..."
+                          required
+                        />
+                      </div>
+                    </div> -->
+
+                    <!-- <div class="form-row">
+                      <div class="form-group full-width">
+                        <label for="member_insert-address">{{member.address}}</label>
+                        <input
+                          id="member_insert-address"
+                          type="text"
+                          name="member_insert-address"
+                          placeholder="{{member.address}}..."
+                          required
+                        />
+                      </div>
+                    </div>
+                    
+                    <div class="form-row">
+                      <div class="form-group full-width">
+                        <label for="member_insert-note00">{{member.note00}}</label>
+                        <input
+                          id="member_insert-note00"
+                          type="text"
+                          name="member_insert-note00"
+                          placeholder="{{member.note00}}..."
+                          required
+                        />
+                      </div>
+                    </div> -->
+                  </form>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    id="member_insert-button-cancel"
+                    class="modal-cancel-btn"
+                    type="button"
+                    style="padding: 4px 61px"
+                  >
+                    {{common.cancel}}
+                  </button>
+                  <button
+                    id="member_insert-button-ok"
+                    class="modal-ok-btn"
+                    type="submit"
+                    form="member-add-form"
+                  >
+                    {{common.ok}}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 第三頁會員編輯-->
+            <div data-role="page" id="page03">
+              <div class="page-caption">
+                <h1>{{member.title_update_member}}</h1>
+              </div>
+              <div>
+                <table class="frame-table">
+                  <tr>
+                    <td colspan="6"></td>
+                    <!-- 間隔用的 td -->
+                    <td colspan="4"></td>
+                    <!-- 間隔用的 td -->
+                    <td colspan="1">
+                      <button
+                        id="member_update-button-cancel"
+                        class="image_button_default"
+                      >
+                        <i class="iconfont">&#xe788;&nbsp;</i>
+                        {{common.cancel}}
+                      </button>
+                    </td>
+                    <td colspan="1">
+                      <button
+                        id="member_update-button-ok"
+                        class="image_button_default"
+                      >
+                        <i class="iconfont">&#xe786;&nbsp;</i>
+                        {{common.ok}}
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                    <td colspan="1">{{test.anchor}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="member_update-member_cid"
+                        >{{member.member_cid}}</label
+                      >
+                      <input
+                        id="member_update-member_cid"
+                        type="text"
+                        name="member_update-member_cid"
+                        placeholder="{{member.member_cid}}..."
+                        value=""
+                        required
+                        disabled
+                      />
+                    </td>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="member_update-password"
+                        >{{member.password}}</label
+                      >
+                      <input
+                        id="member_update-password"
+                        type="password"
+                        name="member_update-password"
+                        placeholder="{{member.password}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-member_name"
+                        >{{member.member_name}}</label
+                      >
+                      <input
+                        id="member_update-member_name"
+                        type="text"
+                        name="member_update-member_name"
+                        placeholder="{{member.member_name}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-gender"
+                        >{{member.gender}}</label
+                      >
+                      <input
+                        id="member_update-gender"
+                        type="text"
+                        name="member_update-gender"
+                        placeholder="{{member.gender}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-record_state"
+                        >{{member.record_state}}</label
+                      >
+                      <div class="styled-select blue rounded">
+                        <select
+                          id="member_update-record_state"
+                          data-role="none"
+                        >
+                          <option value="1">{{common.open}}</option>
+                          <option value="0">{{common.close}}</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="member_update-birthday"
+                        >{{member.birthday}}</label
+                      >
+                      <input
+                        id="member_update-birthday"
+                        type="date"
+                        name="member_update-birthday"
+                        placeholder="{{member.birthday}}..."
+                        value="{{common.empty_date}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="6">
+                      <label
+                        class="label-style-default"
+                        for="member_update-email"
+                        >{{member.email}}</label
+                      >
+                      <input
+                        id="member_update-email"
+                        type="email"
+                        name="member_update-email"
+                        placeholder="{{member.email}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-phone_cell"
+                        >{{member.phone_cell}}</label
+                      >
+                      <input
+                        id="member_update-phone_cell"
+                        type="tel"
+                        name="member_update-phone_cell"
+                        placeholder="{{member.member_phone_cell}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-phone_home"
+                        >{{member.phone_home}}</label
+                      >
+                      <input
+                        id="member_update-phone_home"
+                        type="tel"
+                        name="member_update-phone_home"
+                        placeholder="{{member.member_phone_home}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-phone_work"
+                        >{{member.phone_work}}</label
+                      >
+                      <input
+                        id="member_update-phone_work"
+                        type="tel"
+                        name="member_update-phone_work"
+                        placeholder="{{member.phone_work}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-group_cid"
+                        >{{member.group_cid}}</label
+                      >
+                      <input
+                        id="member_update-group_cid"
+                        type="text"
+                        name="member_update-group_cid"
+                        placeholder="{{member.group_cid}}..."
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-country"
+                        >{{member.country}}</label
+                      >
+                      <input
+                        id="member_update-country"
+                        type="text"
+                        name="member_update-country"
+                        placeholder="{{member.country}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                    <td colspan="4">
+                      <label
+                        class="label-style-default"
+                        for="member_update-city"
+                        >{{member.city}}</label
+                      >
+                      <input
+                        id="member_update-city"
+                        type="text"
+                        name="member_update-city"
+                        placeholder="{{member.city}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="12">
+                      <label
+                        class="label-style-default"
+                        for="member_update-address"
+                        >{{member.address}}</label
+                      >
+                      <input
+                        id="member_update-address"
+                        type="text"
+                        name="member_update-address"
+                        placeholder="{{member.address}}..."
+                        value=""
+                        required
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="12">
+                      <label
+                        class="label-style-default"
+                        for="member_update-note00"
+                        >{{member.note00}}</label
+                      >
+                      <input
+                        id="member_update-note00"
+                        type="text"
+                        name="member_update-note00"
+                        placeholder="{{member.note00}}..."
+                        value="{{test.test_srting_00}}"
+                        required
+                      />
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- _________________________________________________________________-->
+          </div>
+        </div>
+      </div>
+      <!-- /////////////////////////////////////////////////////////////////////-->
+    </div>
+    <script>
+      // 模態框功能
+      document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("member-add-modal");
+        const closeBtn = document.getElementById("member-add-modal-close");
+        const cancelBtn = document.getElementById(
+          "member_insert-button-cancel"
+        );
+
+        // 關閉模態框函數
+        function closeModal() {
+          modal.style.display = "none";
+          // 清空表單
+          document.getElementById("member-add-form").reset();
+        }
+
+        // 點擊關閉按鈕
+        closeBtn.onclick = closeModal;
+
+        // 點擊取消按鈕
+        cancelBtn.onclick = closeModal;
+
+        // 點擊模態框外部關閉
+        window.onclick = function (event) {
+          if (event.target == modal) {
+            closeModal();
+          }
+        };
+
+        // ESC 鍵關閉模態框
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && modal.style.display === "block") {
+            closeModal();
+          }
+        });
+      });
+    </script>
+
+    <!-- 使用 profile modal -->
+    <script
+      type="text/javascript"
+      src="components/profile-modal.js"
+    ></script>
+
+    <!-- 使用 nav -->
+    <script
+      type="text/javascript"
+      src="components/app.component.frame.nav.js"
+    ></script>
+    <!-- _________________________________________________________________-->
+    <!-- 使用 navbar -->
+    <script
+      type="text/javascript"
+      src="components/app.component.frame.navbar.js"
+    ></script>
+
+    <!-- 使用sidebar 的樣式-->
+    <script
+      type="text/javascript"
+      src="components/app.component.frame.sidebar-nav.js"
+    ></script>
+
+    <!-- 請把 view 的相關 js放最前面 以免render後導致監聽事件失效-->
+    <script type="text/javascript" src="views/app.view.member.js"></script>
+  </body>
+</html>
