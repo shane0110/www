@@ -132,7 +132,7 @@ function getSidebarNavHtml() {
 //___________________________________________________________
 // 加入公司
 // 列表上面顯示的欄位對照表 與 順序
-let key_group_list_info = ["group_cid"];
+let key_group_bar_list_info = ["group_cid"];
 function ListOrganization(span, country) {
     // 搜尋條件
     let condition_type = _k_search_condition_type_by_country;
@@ -178,7 +178,7 @@ function ListOrganization(span, country) {
                     let field_count = Object.keys(json_tablesi).length;
                     if (field_count == 0) {
                     } else {
-                        let companyArray = TablesiToTableii(key_group_list_info, json_tablesi);
+                        let companyArray = TablesiToTableii(key_group_bar_list_info, json_tablesi);
 
                         // 重新加入每一筆公司資料
                         companyArray.forEach((companyName) => {
@@ -273,9 +273,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const addCompanyBtn = document.getElementById("add-company-btn");
     if (addCompanyBtn) {
         addCompanyBtn.addEventListener("click", function (e) {
-            e.preventDefault();
+            //e.preventDefault();
             console.log("點擊新增公司按鈕，跳轉到 organization.html#page=page02");
-            window.location.href = 'organization.html#page=page02';
+            change_page("organization.html#page=page02");
+            //change_page("organization.html");
+            //window.location.href = "organization.html#page=page02";
         });
     }
 

@@ -41,7 +41,7 @@
               <div>
                 <table class="frame-table">
                   <tr>
-                    <td colspan="1" id="organization_list-role">
+                    <td colspan="1">
                       <div id="organization_list-role"></div>
                     </td>
                     <td colspan="7"></td>
@@ -140,271 +140,599 @@
 
             <!-- 第二頁新增組織-->
             <div data-role="page" id="page02">
-              <div class="page-caption">
-                <h1>{{organization.title_insert_organization}}</h1>
-              </div>
-              <div>
-                <table class="frame-table">
-                  <tr>
-                    <td colspan="6"></td>
-                    <!-- 間隔用的 td -->
-                    <td colspan="4"></td>
-                    <!-- 間隔用的 td -->
-                    <td colspan="1">
-                      <button
-                        id="organization_insert-button-cancel"
-                        class="image_button_default"
+              <div
+                style="
+                  justify-content: center;
+                  align-items: center;
+                  display: flex;
+                "
+              >
+                <div
+                  style="
+                    background-color: #ffffff;
+                    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2);
+                    border-radius: 15px;
+                    padding: 30px;
+                    width: 800px;
+                  "
+                >
+                  <div>
+                    <div
+                      class="page-caption"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <div style="display: flex; align-items: center">
+                        <img
+                          src="assets/images/add_group_icon.svg"
+                          alt=""
+                          style="margin-right: 1rem; width: 30px"
+                        />
+                        <h1
+                          style="
+                            font-family: Inter;
+                            font-weight: 900;
+                            font-size: 24px;
+                            line-height: 125%;
+                            letter-spacing: 5%;
+                            vertical-align: middle;
+                          "
+                        >
+                          {{organization.title_insert_organization}}
+                        </h1>
+                      </div>
+                      <div style="cursor: pointer">
+                        <img src="assets/images/X.svg" alt="" />
+                      </div>
+                    </div>
+                    <table>
+                      <tr>
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            margin-top: 1rem;
+                          "
+                        >
+                          <label
+                            for="first-name"
+                            style="
+                              font-size: 14px;
+                              line-height: 1.5;
+                              font-weight: 500;
+                              color: #898c94;
+                            "
+                            >AVA 產品</label
+                          >
+                          <div style="display: flex; gap: 8px">
+                            <div
+                              style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                              "
+                            >
+                              <input
+                                type="checkbox"
+                                id="avacast"
+                                style="
+                                  width: 16px;
+                                  height: 16px;
+                                  accent-color: #214f7c;
+                                "
+                              />
+                              <span style="font-size: 14px; color: #898c94">
+                                AVACAST
+                              </span>
+                            </div>
+
+                            <div
+                              style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                              "
+                            >
+                              <input
+                                type="checkbox"
+                                id="illuminet"
+                                style="
+                                  width: 16px;
+                                  height: 16px;
+                                  accent-color: #214f7c;
+                                "
+                              />
+                              <span style="font-size: 14px; color: #898c94">
+                                IllumiNet
+                              </span>
+                            </div>
+
+                            <div
+                              style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                              "
+                            >
+                              <input
+                                type="checkbox"
+                                id="avaclassroom"
+                                style="
+                                  width: 16px;
+                                  height: 16px;
+                                  accent-color: #ee963f;
+                                "
+                              />
+                              <span
+                                style="
+                                  font-size: 14px;
+                                  color: #898c94;
+                                  margin: 0;
+                                "
+                              >
+                                AVA Classroom
+                              </span>
+                            </div>
+                            <div
+                              style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                              "
+                            >
+                              <input
+                                type="checkbox"
+                                id="avaclassroom"
+                                style="
+                                  width: 16px;
+                                  height: 16px;
+                                  accent-color: #214f7c;
+                                "
+                              />
+                              <span
+                                style="
+                                  font-size: 14px;
+                                  color: #898c94;
+                                  margin: 0;
+                                "
+                              >
+                                Hardware Products
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr style="display: flex; gap: 1.5rem; margin-top: 1rem">
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-country"
+                            style="color: #898c94"
+                            >{{organization.country}}</label
+                          >
+                          <input
+                            id="organization_insert-country"
+                            type="text"
+                            name="organization_insert-country"
+                            placeholder="{{organization.country}}..."
+                            value="{{test.test_srting_06}}"
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                            required
+                          />
+                        </td>
+                        <!-- <td
+                          colspan="2"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label class="" for="organization_insert-group_cid"
+                            >{{organization.group_cid}}</label
+                          >
+                          <input
+                            id="organization_insert-group_cid"
+                            type="text"
+                            name="organization_insert-group_cid"
+                            placeholder="{{organization.group_cid}}..."
+                            value="{{test.test_srting_00}}"
+                            required
+                          />
+                        </td> -->
+                        <td
+                          colspan="2"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 486px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-group_name"
+                            style="color: #898c94"
+                            >{{organization.group_name}}</label
+                          >
+                          <input
+                            id="organization_insert-group_name"
+                            type="text"
+                            name="organization_insert-group_name"
+                            placeholder="{{organization.group_name}}..."
+                            value="{{test.test_srting_00}}"
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                            required
+                          />
+                        </td>
+                      </tr>
+                      <tr style="display: flex; gap: 1.5rem; margin-top: 1rem">
+                        <td
+                          colspan="4"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-group_type"
+                            style="color: #898c94"
+                            >{{organization.group_type}}</label
+                          >
+                          <input
+                            id="organization_insert-group_type"
+                            type="text"
+                            name="organization_insert-group_type"
+                            placeholder="{{organization.group_type}}..."
+                            value="{{test.test_srting_00}}"
+                            required
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                          />
+                        </td>
+                        <!-- <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label class="" for="organization_insert-owner_cid"
+                            >{{organization.owner_cid}}</label
+                          >
+                          <input
+                            id="organization_insert-owner_cid"
+                            type="text"
+                            name="organization_insert-owner_cid"
+                            placeholder="{{organization.owner_cid}}..."
+                            value="{{test.test_srting_00}}"
+                            required
+                          />
+                        </td> -->
+                        <!-- 上面是 預設的 root  -->
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-group_ubn"
+                            style="color: #898c94"
+                            >{{organization.group_ubn}}</label
+                          >
+                          <input
+                            id="organization_insert-group_ubn"
+                            type="text"
+                            name="organization_insert-group_ubn"
+                            placeholder="{{organization.group_ubn}}..."
+                            value="{{test.test_srting_00}}"
+                            required
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                          />
+                        </td>
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 230px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-contact"
+                            style="color: #898c94"
+                            >{{organization.contact}}</label
+                          >
+                          <input
+                            id="organization_insert-contact"
+                            type="text"
+                            name="organization_insert-contact"
+                            placeholder="{{organization.contact}}..."
+                            value="{{test.test_srting_00}}"
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                            required
+                          />
+                        </td>
+                      </tr>
+                      <tr style="display: flex; gap: 1.5rem; margin-top: 1rem">
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 358px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-contact_phone_01"
+                            style="color: #898c94"
+                            >{{organization.contact_phone_01}}</label
+                          >
+                          <input
+                            id="organization_insert-contact_phone_01"
+                            type="text"
+                            name="organization_insert-contact_phone_01"
+                            placeholder="{{organization.contact_phone_01}}..."
+                            value="{{test.test_srting_01}}"
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                            required
+                          />
+                        </td>
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 358px;
+                          "
+                        >
+                          <label
+                            class=""
+                            style="color: #898c94"
+                            for="organization_insert-contact_email_01"
+                            >{{organization.contact_email_01}}</label
+                          >
+                          <input
+                            id="organization_insert-contact_email_01"
+                            type="text"
+                            name="organization_insert-contact_email_01"
+                            placeholder="{{organization.contact_email_01}}..."
+                            value="{{test.test_srting_03}}"
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                            required
+                          />
+                        </td>
+                      </tr>
+                      <!-- <tr style="display: flex">
+                        <td
+                          colspan="6"
+                          style="display: flex; flex-direction: column"
+                        >
+                          <label class="" for="organization_insert-city"
+                            >{{organization.city}}</label
+                          >
+                          <input
+                            id="organization_insert-city"
+                            type="text"
+                            name="organization_insert-city"
+                            placeholder="{{organization.city}}..."
+                            value="{{test.test_srting_05}}"
+                            required
+                          />
+                        </td>
+                      </tr> -->
+                      <tr style="display: flex; gap: 1.5rem; margin-top: 1rem">
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 358px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-address"
+                            style="color: #898c94"
+                            >{{organization.address}}</label
+                          >
+                          <input
+                            id="organization_insert-address"
+                            type="text"
+                            name="organization_insert-address"
+                            placeholder="{{organization.address}}..."
+                            value="{{test.test_srting_07}}"
+                            required
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                          />
+                        </td>
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            width: 358px;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-billing_addr"
+                            style="color: #898c94"
+                            >{{organization.billing_addr}}</label
+                          >
+                          <input
+                            id="organization_insert-billing_addr"
+                            type="text"
+                            name="organization_insert-billing_addr"
+                            placeholder="{{organization.billing_addr}}..."
+                            value="{{test.test_srting_01}}"
+                            required
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              height: 38px;
+                              padding: 8px;
+                            "
+                          />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          colspan="6"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            margin-top: 1rem;
+                          "
+                        >
+                          <label
+                            class=""
+                            for="organization_insert-note00"
+                            style="color: #898c94"
+                            >{{common.note00}}</label
+                          >
+                          <textarea
+                            id="organization_insert-note00"
+                            name="organization_insert-note00"
+                            placeholder="{{common.note00}}..."
+                            required
+                            style="
+                              border: 1px solid #e5e8ea;
+                              outline: none;
+                              padding: 8px;
+                              height: 80px;
+                              resize: vertical;
+                            "
+                          >
+{{test.test_srting_08}}</textarea
+                          >
+                        </td>
+                      </tr>
+                      <tr
+                        style="
+                          display: flex;
+                          justify-content: flex-end;
+                          gap: 1rem;
+                          margin-top: 1rem;
+                        "
                       >
-                        <i class="iconfont">&#xe788;&nbsp;</i>
-                        {{common.cancel}}
-                      </button>
-                    </td>
-                    <td colspan="1">
-                      <button
-                        id="organization_insert-button-ok"
-                        class="image_button_default"
-                      >
-                        <i class="iconfont">&#xe786;&nbsp;</i>
-                        {{common.ok}}
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                    <td colspan="1">{{test.anchor}}</td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-group_cid"
-                        >{{organization.group_cid}}</label
-                      >
-                      <input
-                        id="organization_insert-group_cid"
-                        type="text"
-                        name="organization_insert-group_cid"
-                        placeholder="{{organization.group_cid}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-group_name"
-                        >{{organization.group_name}}</label
-                      >
-                      <input
-                        id="organization_insert-group_name"
-                        type="text"
-                        name="organization_insert-group_name"
-                        placeholder="{{organization.group_name}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-group_type"
-                        >{{organization.group_type}}</label
-                      >
-                      <input
-                        id="organization_insert-group_type"
-                        type="text"
-                        name="organization_insert-group_type"
-                        placeholder="{{organization.group_type}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-owner_cid"
-                        >{{organization.owner_cid}}</label
-                      >
-                      <input
-                        id="organization_insert-owner_cid"
-                        type="text"
-                        name="organization_insert-owner_cid"
-                        placeholder="{{organization.owner_cid}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-contact"
-                        >{{organization.contact}}</label
-                      >
-                      <input
-                        id="organization_insert-contact"
-                        type="text"
-                        name="organization_insert-contact"
-                        placeholder="{{organization.contact}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-group_ubn"
-                        >{{organization.group_ubn}}</label
-                      >
-                      <input
-                        id="organization_insert-group_ubn"
-                        type="text"
-                        name="organization_insert-group_ubn"
-                        placeholder="{{organization.group_ubn}}..."
-                        value="{{test.test_srting_00}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-contact_phone_01"
-                        >{{organization.contact_phone_01}}</label
-                      >
-                      <input
-                        id="organization_insert-contact_phone_01"
-                        type="text"
-                        name="organization_insert-contact_phone_01"
-                        placeholder="{{organization.contact_phone_01}}..."
-                        value="{{test.test_srting_01}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-contact_email_01"
-                        >{{organization.contact_email_01}}</label
-                      >
-                      <input
-                        id="organization_insert-contact_email_01"
-                        type="text"
-                        name="organization_insert-license_count"
-                        placeholder="{{organization.contact_email_01}}..."
-                        value="{{test.test_srting_03}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-city"
-                        >{{organization.city}}</label
-                      >
-                      <input
-                        id="organization_insert-city"
-                        type="text"
-                        name="organization_insert-city"
-                        placeholder="{{organization.city}}..."
-                        value="{{test.test_srting_05}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-country"
-                        >{{organization.country}}</label
-                      >
-                      <input
-                        id="organization_insert-country"
-                        type="text"
-                        name="organization_insert-country"
-                        placeholder="{{organization.country}}..."
-                        value="{{test.test_srting_06}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-address"
-                        >{{organization.address}}</label
-                      >
-                      <input
-                        id="organization_insert-address"
-                        type="text"
-                        name="organization_insert-address"
-                        placeholder="{{organization.address}}..."
-                        value="{{test.test_srting_07}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="6">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-billing_addr"
-                        >{{organization.billing_addr}}</label
-                      >
-                      <input
-                        id="organization_insert-billing_addr"
-                        type="text"
-                        name="organization_insert-billing_addr"
-                        placeholder="{{organization.billing_addr}}..."
-                        value="{{test.test_srting_01}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                  <tr>
-                    <td colspan="12">
-                      <label
-                        class="label-style-default"
-                        for="organization_insert-note00"
-                        >{{common.note00}}</label
-                      >
-                      <input
-                        id="organization_insert-note00"
-                        type="text"
-                        name="organization_insert-note00"
-                        placeholder="{{common.note00}}..."
-                        value="{{test.test_srting_08}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-                </table>
+                        <td style="width: auto">
+                          <button
+                            id="organization_insert-button-cancel"
+                            class=""
+                            style="
+                              width: 130px;
+                              height: 48px;
+                              background-color: #ffffff;
+                              border: 1px solid #e5e8ea;
+                              border-radius: 10px;
+                            "
+                          >
+                            {{common.cancel}}
+                          </button>
+                        </td>
+                        <td style="width: auto">
+                          <button
+                            id="organization_insert-button-ok"
+                            class=""
+                            style="
+                              width: 130px;
+                              height: 48px;
+                              background-color: #214f7c;
+                              border-radius: 10px;
+                              border: none;
+                              color: #ffffff;
+                            "
+                          >
+                            {{common.ok}}
+                          </button>
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- 第三頁修改組織-->
-            <div data-role="page" id="page03">
+            <div
+              data-role="page"
+              id="page03"
+              style="
+                justify-content: center;
+                align-items: center;
+                display: flex;
+              "
+            >
               <div class="page-caption">
                 <h1>{{organization.title_update_organization}}</h1>
               </div>
               <div>
                 <table class="frame-table">
                   <tr>
-                    <td colspan="6"></td>
+                    <td></td>
                     <!-- 間隔用的 td -->
                     <td colspan="4"></td>
                     <!-- 間隔用的 td -->
@@ -661,6 +989,7 @@
       </div>
       <!-- /////////////////////////////////////////////////////////////////////-->
     </div>
+    <!-- /////////////////////////////////////////////////////////////////////-->
 
     <script
       type="text/javascript"
@@ -672,7 +1001,7 @@
       src="components/app.component.frame.navbar.js"
     ></script>
 
-    <!-- 使用sidebar 的樣式-->
+    <!-- 使用sidebar 的樣式 ****  呼叫這個有問題-->
     <script
       type="text/javascript"
       src="components/app.component.frame.sidebar-nav.js"

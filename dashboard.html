@@ -43,6 +43,7 @@
                   margin-bottom: 2rem;
                   display: flex;
                   justify-content: space-between;
+                  align-items: flex-start;
                 "
               >
                 <div class="" style="display: flex">
@@ -313,12 +314,14 @@
                         position: relative;
                         background-color: #f7f8f9;
                         border-radius: 16px;
+                        width: 40%;
+                        padding: 0 3rem;
                       "
                     >
                       <canvas
                         id="dashboard_device_001-new_line_chart"
-                        width="400"
-                        height="250"
+                        width="1000"
+                        height="300"
                         style="
                           display: block;
                           margin: 0 auto;
@@ -416,18 +419,6 @@
                       />
                     </td>
                   </tr>
-                  <tr>
-                    <td colspan="11">{{test.anchor}}</td>
-                    <td colspan="1">
-                      <button
-                        id="dashboard_device_001-export"
-                        class="image_button_default"
-                      >
-                        <i class="iconfont">&#xe77c;&nbsp;</i>
-                        {{common.export}}
-                      </button>
-                    </td>
-                  </tr>
 
                   <!-- 間隔行 -->
                   <tr>
@@ -446,9 +437,35 @@
                         padding-top: 2rem;
                       "
                     >
+                      <!-- 匯出按鈕 - 絕對定位在右上角 -->
+                      <button
+                        id="dashboard_device_001-export"
+                        class=""
+                        style="
+                          width: 56px;
+                          height: 30px;
+                          position: absolute;
+                          top: 1rem;
+                          right: 1.5rem;
+                          background-color: #92bfff;
+                          color: white;
+                          border-radius: 15px;
+                          border: none;
+                          cursor: pointer;
+                          display: flex;
+                          justify-content: center;
+                          align-items: center;
+                          gap: 0.3rem;
+                          font-size: 0.8rem;
+                          z-index: 10;
+                          transition: all 0.2s ease;
+                        "
+                      >
+                        <img src="/assets/images/download_excel.svg" alt="" />
+                        <!-- {{common.export}} -->
+                      </button>
                       <canvas
                         id="dashboard_device_001-line_chart"
-                        width="1000"
                         height="300"
                         style="
                           display: block;

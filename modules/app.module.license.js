@@ -15,6 +15,7 @@
 //
 
 ///////////////////////////////////////////////////////////////////////////////
+console.log("License module loaded");
 
 // 訂單相關資訊
 var LicenseData = {
@@ -47,23 +48,24 @@ var LicenseData = {
     note00: "",
 };
 
-if (typeof window._k_search_condition_type_like_product_type === "undefined") {
+if (typeof window._k_search_condition_type_by_owner_cid === "undefined") {
+    console.log("_k_search_condition_type_by_owner_cid loaded");
     window._k_search_condition_type_by_owner_cid = "2";
 }
 
-if (typeof window._k_search_condition_type_like_product_type === "undefined") {
+if (typeof window._k_search_condition_type_by_agent_cid === "undefined") {
     window._k_search_condition_type_by_agent_cid = "6";
 }
 
-if (typeof window._k_search_condition_type_like_product_type === "undefined") {
+if (typeof window._k_search_condition_type_by_product_type === "undefined") {
     window._k_search_condition_type_by_product_type = "7";
 }
 
-if (typeof window._k_search_condition_type_like_product_type === "undefined") {
+if (typeof window._k_search_condition_type_like_owner_cid === "undefined") {
     window._k_search_condition_type_like_owner_cid = "12";
 }
 
-if (typeof window._k_search_condition_type_like_product_type === "undefined") {
+if (typeof window._k_search_condition_type_like_agent_cid === "undefined") {
     window._k_search_condition_type_like_agent_cid = "16";
 }
 

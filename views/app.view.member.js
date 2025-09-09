@@ -92,6 +92,10 @@ function MemberSelectAll(parent_name) {
     "member_list-input_search_value"
   ).value;
 
+  // let search_condition_type = window._k_search_condition_type_by_group_cid;
+
+  // let search_condtition_cid
+
   if (search_condtition_cid == null || search_condtition_cid == "") {
     search_condtition_cid = parent_name;
   }

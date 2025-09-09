@@ -1,7 +1,7 @@
 window.localeData = {
   test: {
     anchor: " ",
-    test_srting_00: "測試字串00",
+    test_srting_00: "",
     test_srting_01: "測試字串01",
     test_srting_02: "測試字串02",
     test_srting_03: "測試字串03",
@@ -73,7 +73,7 @@ window.localeData = {
     open: "開啟",
     close: "關閉",
     export: "匯出",
-    create_time: "建立日期",
+    create_time: "下單日",
     search_member_cid: "帳號",
     search_begin_time: "開始時間",
     search_end_time: "結束時間",

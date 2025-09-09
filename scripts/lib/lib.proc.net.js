@@ -24,10 +24,10 @@ function Get_Download_Link() {
 
 var Cyberspace = window.Cyberspace || {};
 Cyberspace.Client = new (function () {
-    //var _hostname = "http://191.101.0.188:8023";   // Empia 測服
+    //var _hostname = "http://191.101.0.188:8023"; // Empia 測服
     var _hostname = "https://lms.narvitech.com/orbital/"; // Empia 測服 SSL
     //var _hostname = "http://192.168.0.8:8080";     // 開發
-    // var _hostname = "http://127.0.0.1:8023"; // 開發 orbital
+    //var _hostname = "http://127.0.0.1:8023"; // 開發 orbital
     //var _hostname = "http://127.0.0.1:8025"; // 開發 edgehub
 
     var self = this;
@@ -249,6 +249,142 @@ Cyberspace.Client = new (function () {
         //post_query_content = post_query_content.substring(0, post_query_content.length - 1);
 
         request.send(post_query_content.toString());
+    };
+
+    /**
+     * SendFormDataWithFiles
+     * @param {string} act - API 路徑，例如 "/upload"
+     * @param {Object} files - 參數 + 檔案，格式：
+     *   {
+     *     userId: "12345",                  // 一般參數
+     *     note: "測試",                      // 一般參數
+     *     file1: File | "檔案路徑01",        // 檔案
+     *     file2: File | "檔案路徑02"         // 檔案
+     *   }
+     * @param {Function} callback - (success:boolean, result:any) => void
+     */
+
+    //// 1) 多檔（Array 或 FileList 都可）
+    //api.SendFormDataWithFiles(
+    //    "/api/license/upload",
+    //    {
+    //        owner_cid: "A123",
+    //        license_begin_time: "2025-08-24",
+    //        "files[]": uploader.getFiles(), // Array<File>
+    //        note00: "測試備註",
+    //    },
+    //    (ok, res) => {
+    //        /* ... */
+    //    }
+    //);
+    //
+    //// 2) 混合一般欄位 + 單檔
+    //api.SendFormDataWithFiles(
+    //    "/api/license/upload",
+    //    {
+    //        product_type: "cast",
+    //        sale_amount: 5000,
+    //        file: singleFile, // File
+    //    },
+    //    cb
+    //);
+    //// 3) 巢狀資料會自動 JSON.stringify
+    //api.SendFormDataWithFiles(
+    //    "/api/license/upload",
+    //    {
+    //        meta: { a: 1, b: true }, // => "{"a":1,"b":true}"
+    //        "files[]": fileListFromInput, // FileList
+    //    },
+    //    cb
+    //);
+
+    // 用一個物件 data，裡面既可放一般參數，也可放 File/Blob/FileList/Array
+    this.SendFormDataWithFiles = async function (act, data, callback) {
+        const timeout_ms = request_timeout;
+        const controller = new AbortController();
+        const { signal } = controller;
+        const timeout = setTimeout(() => controller.abort(), timeout_ms);
+
+        const url = _hostname + act;
+
+        const formData = new FormData();
+
+        // 不改動呼叫端的 data，這裡單獨 append session_token
+        const session_token = self.getSessionToken && self.getSessionToken();
+        if (session_token) formData.append("session_token", session_token);
+
+        // 工具：判斷型別
+        const isFile = (v) => typeof File !== "undefined" && v instanceof File;
+        const isBlob = (v) => typeof Blob !== "undefined" && v instanceof Blob;
+        const isFileList = (v) => typeof FileList !== "undefined" && v instanceof FileList;
+
+        // 工具：安全 append（支援 Array / FileList）
+        function appendField(key, val) {
+            if (val == null) return; // 跳過 null/undefined
+
+            // 多值：Array 或 FileList → 重複同名欄位 append
+            if (Array.isArray(val) || isFileList(val)) {
+                Array.from(val).forEach((item, i) => appendField(key, item));
+                return;
+            }
+
+            // 檔案：File / Blob
+            if (isFile(val) || isBlob(val)) {
+                formData.append(key, val, val.name || key);
+                return;
+            }
+
+            // 物件：轉成 JSON（避免 [object Object]）
+            if (typeof val === "object") {
+                formData.append(key, JSON.stringify(val));
+                return;
+            }
+
+            // 其餘（字串/數字/布林）：正規化後當成文字
+            if (typeof val === "string") {
+                formData.append(key, val.normalize("NFC"));
+            } else {
+                formData.append(key, String(val));
+            }
+        }
+
+        // 把 data 的每個欄位 append 進去
+        if (data && typeof data === "object") {
+            Object.keys(data).forEach((key) => appendField(key, data[key]));
+        }
+
+        for (const [k, v] of formData.entries()) {
+            console.log("[FD]", k, v instanceof File ? `${v.name} (${v.size})` : v);
+        }
+
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                body: formData, // 千萬不要自己設 Content-Type
+                //credentials: "include", // ← 一定要加回來
+                signal,
+            });
+
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const text = await response.text();
+
+            try {
+                callback?.(true, text);
+            } catch (e) {
+                console.error("Callback error:", e);
+            }
+        } catch (error) {
+            if (error.name === "AbortError") console.error("Request timed out");
+            else console.error("Fetch error:", error);
+            try {
+                callback?.(false, error);
+            } catch (e) {
+                console.error("Callback error:", e);
+            }
+            throw error;
+        } finally {
+            clearTimeout(timeout);
+        }
     };
 
     //====================================================

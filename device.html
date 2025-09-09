@@ -118,7 +118,7 @@
                 <div style="display: flex; gap: 1px">
                   <div
                     style="
-                      width: 100px;
+                      width: 200px;
                       height: 38px;
                       background: #fff;
                       border-top-left-radius: 10px;
@@ -131,12 +131,12 @@
                       font-size: 14px;
                     "
                   >
-                    <span style="opacity: 0.2">From</span>
+                    <span style="">From</span>
                     <img src="assets/images/date.svg" alt="日期" />
                   </div>
                   <div
                     style="
-                      width: 100px;
+                      width: 200px;
                       height: 38px;
                       background: #fff;
                       border-top-right-radius: 10px;
@@ -152,23 +152,23 @@
                     <span style="opacity: 0.2">To</span>
                     <img src="assets/images/date.svg" alt="日期" />
                   </div>
-                  <div
-                    style="
-                      width: 120px;
-                      height: 38px;
-                      background: #fff;
-                      border-radius: 10px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: space-between;
-                      padding: 0 4px 0 12px;
-                      margin-left: 12px;
-                      cursor: pointer;
-                      font-size: 14px;
-                    "
-                  >
-                    <span>全部訂單</span>
-                    <img src="assets/list_section.svg" alt="選單" />
+                  <div class="search-box">
+                    <svg
+                      class="search-box-icon"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M13.293 14.707a8 8 0 111.414-1.414l4.586 4.586a1 1 0 01-1.414 1.414l-4.586-4.586zM8 14a6 6 0 100-12 6 6 0 000 12z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <input
+                      type="search"
+                      placeholder="Search"
+                      class="search-box-input"
+                    />
                   </div>
                 </div>
               </div>
@@ -178,7 +178,7 @@
                     <td colspan="6"></td>
                     <!-- 間隔用的 td -->
                     <td colspan="1">
-                      <div class="styled-select blue rounded">
+                      <div class="styled-select blue rounded" style="display: none;">
                         <select
                           id="device_list-input_search_field"
                           data-role="none"
@@ -191,14 +191,14 @@
                         </select>
                       </div>
                     </td>
-                    <td colspan="1">
+                    <td colspan="1" style="display: none;">
                       <input
                         id="device_list-input_search_value"
                         type="search"
                         placeholder="{{common.search_condition}}..."
                       />
                     </td>
-                    <td colspan="1">
+                    <td colspan="1" style="display: none;">
                       <label
                         class="label-style-default"
                         class="label-style-default"
@@ -214,9 +214,8 @@
                         required
                       />
                     </td>
-                    <td colspan="1">~</td>
                     <!-- 間隔用的 td -->
-                    <td colspan="1">
+                    <td colspan="1" style="display: none;">
                       <label
                         class="label-style-default"
                         for="device_list-end_time"
@@ -231,7 +230,7 @@
                         required
                       />
                     </td>
-                    <td colspan="1">
+                    <td colspan="1" style="display: none;">
                       <button
                         id="device_list-button-search"
                         class="image_button_default"
@@ -265,7 +264,7 @@
                         >
                           <thead>
                             <tr>
-                              <th style="width: 5%; background: #2e4660"></th>
+                              <th style="width: 5%;"></th>
                               <th>{{common.create_time}}</th>
                               <th>{{device.spec04}}</th>
                               <th>{{device.device_cid}}</th>

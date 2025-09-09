@@ -147,6 +147,7 @@
                 <div
                   style="
                     margin-top: 20px;
+                    margin-bottom: 0;
                     background: #e5e8ea;
                     height: 70px;
                     border-top-left-radius: 8px;
@@ -159,7 +160,11 @@
                 >
                   <!-- 左邊 -->
                   <div style="display: flex; align-items: center">
-                    <input type="checkbox" id="license-select-all" style="display: none" />
+                    <input
+                      type="checkbox"
+                      id="license-select-all"
+                      style="display: none"
+                    />
                     <label
                       for="license-select-all"
                       style="
@@ -241,14 +246,24 @@
                         border-bottom-left-radius: 10px;
                         display: flex;
                         align-items: center;
-                        justify-content: space-between;
-                        padding: 0 4px 0 12px;
-                        cursor: pointer;
+                        justify-content: center;
+                        padding: 0 4px;
                         font-size: 14px;
                       "
                     >
-                      <span style="color: rgba(0, 0, 0, 0.2);">From</span>
-                      <img src="assets/images/date.svg" alt="日期" />
+                      <input
+                        id="license_list-begin_time"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                        style="
+                          border: none;
+                          background: transparent;
+                          width: 100%;
+                          font-size: 14px;
+                          outline: none;
+                        "
+                      />
                     </div>
                     <div
                       style="
@@ -259,14 +274,24 @@
                         border-bottom-right-radius: 10px;
                         display: flex;
                         align-items: center;
-                        justify-content: space-between;
-                        padding: 0 4px 0 12px;
-                        cursor: pointer;
+                        justify-content: center;
+                        padding: 0 4px;
                         font-size: 14px;
                       "
                     >
-                      <span style="color: rgba(0, 0, 0, 0.2);">To</span>
-                      <img src="assets/images/date.svg" alt="日期" />
+                      <input
+                        id="license_list-end_time"
+                        type="date"
+                        value="{{common.empty_date}}"
+                        required
+                        style="
+                          border: none;
+                          background: transparent;
+                          width: 100%;
+                          font-size: 14px;
+                          outline: none;
+                        "
+                      />
                     </div>
                     <div
                       style="
@@ -283,42 +308,16 @@
                         font-size: 14px;
                       "
                     >
-                      <span style="color: rgba(0, 0, 0, 0.2);">全部訂單</span>
+                      <span style="color: rgba(0, 0, 0, 0.2)">全部訂單</span>
                       <img src="assets/images/list_section.svg" alt="選單" />
                     </div>
                   </div>
                 </div>
 
-                <table class="frame-table">
-                  <tr>
-                    <td colspan="1">
-                      <label
-                        class="label-style-default"
-                        for="license_list-begin_time"
-                        >{{common.search_begin_time}}</label
-                      >
-                      <input
-                        id="license_list-begin_time"
-                        type="date"
-                        value="{{common.empty_date}}"
-                        required
-                      />
-                    </td>
-                    <td colspan="1">
-                      <label
-                        class="label-style-default"
-                        for="license_list-end_time"
-                        >{{common.search_end_time}}</label
-                      >
-                      <input
-                        id="license_list-end_time"
-                        type="date"
-                        value="{{common.empty_date}}"
-                        required
-                      />
-                    </td>
-                  </tr>
-
+                <table
+                  class="frame-table"
+                  style="margin-top: 0; border-spacing: 0"
+                >
                   <!-- <tr>
                     <td colspan="1">{{test.anchor}}</td>
                     <td colspan="1">{{test.anchor}}</td>
@@ -344,14 +343,29 @@
                         >
                           <thead>
                             <tr>
-                              <th style="width: 5%; background: #2e4660"></th>
-                              <th>{{common.create_time}}</th>
-                              <th>{{license.license_begin_time}}</th>
-                              <th>{{license.license_days}}</th>
-                              <th>{{license.license_end_time}}</th>
-                              <th>{{license.expiration_status}}</th>
-                              <th>{{license.license_count}}</th>
-                              <th>{{license.license_count}}</th>
+                              <th style="width: 5%"></th>
+                              <th>
+                                {{common.create_time}}
+                                <img src="assets/images/sort_up.svg" alt="" />
+                              </th>
+                              <th>
+                                {{license.license_begin_time}}
+                                <img src="assets/images/sort_up.svg" alt="" />
+                              </th>
+                              <th>
+                                <!-- {{license.license_days}} -->
+                              </th>
+                              <th>
+                                {{license.license_end_time}}
+                                <img src="assets/images/sort_up.svg" alt="" />
+                              </th>
+                              <th>
+                                <!-- {{license.expiration_status}} -->
+                              </th>
+                              <th>
+                                {{license.license_count}}
+                                <img src="assets/images/sort_up.svg" alt="" />
+                              </th>
                               <th>{{license.license_note}}</th>
                               <th>{{license.dashboard}}</th>
                             </tr>
@@ -363,7 +377,7 @@
 
                   <!-- 顯示分頁的地方 -->
                   <tr>
-                    <td colspan="12">
+                    <td colspan="12" style="padding: 4rem 0 0 0">
                       <div
                         id="license_list-list_pagination"
                         class="centered-content"

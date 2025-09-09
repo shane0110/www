@@ -3,10 +3,10 @@
 /*___________________________________________________________________________________*/
 // 直接執行
 // i18n ***必定放在載入頁面完成後的最前面 避免導致後面的addEventListener失效
-// (function () {
-//     renderTemplate("zh-tw", "app");
-// })();
-
+(function () {
+    console.log("Running renderTemplate");
+    renderTemplate("zh-tw", "app");
+})();
 /*___________________________________________________________________________________*/
 // function 相關
 const def_rows_per_page = 10;
@@ -269,11 +269,11 @@ function OrganizationUpdateOne() {
 
 // 頁面啟動完成時
 document.addEventListener("DOMContentLoaded", async () => {
-    console.log("Home DOMContentLoaded");
+    console.log("Organization DOMContentLoaded");
 
     // 先渲染模板
-    renderTemplate("zh-tw", "app");
-    
+    //renderTemplate("zh-tw", "app");
+
     // 顯示放最後 等都完成後
     showTemplate("app");
 

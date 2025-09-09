@@ -105,7 +105,7 @@ function SelectDeviceAll() {
 
                                         // 在最前插入一個編輯按鈕
                                         let newCell = document.createElement("td");
-                                        newCell.innerHTML = '<button class="link_text" onclick="GotoPageUpdateDeviceOne(\'' + text + "')\" >" + '<i class="iconfont">&#xe764</i>' + "</button>";
+                                        newCell.innerHTML = `<input type="checkbox" id="horns" name="horns" />`
                                         row.insertBefore(newCell, row.cells[0]); // 插入到最前面
                                     });
                                 }

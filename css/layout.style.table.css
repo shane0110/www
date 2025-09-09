@@ -35,7 +35,9 @@ If you like this solution, you might also want to check out the 1.0 version:
 }
 
 .responstable tr {
-  border: 1px solid #d9e4e6;
+  border-width: 0 1px 1px 1px; /* 上 右 下 左 */
+  border-style: solid;
+  border-color: #d9e4e6;
 }
 
 .responstable tr:nth-child(odd) {
@@ -44,7 +46,7 @@ If you like this solution, you might also want to check out the 1.0 version:
 
 .responstable th {
   display: none;
-  color: #898C94;
+  color: #898c94;
   font-weight: 500;
   background-color: #fff;
   /* padding: 1em; */
@@ -110,7 +112,7 @@ If you like this solution, you might also want to check out the 1.0 version:
   .responstable th,
   .responstable td {
     display: table-cell;
-    padding: 1em;
+    padding: 1.1rem;
     /* text-align: center; */
     /* 目前版型是靠左邊 */
   }
